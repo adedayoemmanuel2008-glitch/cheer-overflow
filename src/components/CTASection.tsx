@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import ctaBg from "@/assets/cta-bg.jpg";
 
 const CTASection = () => (
   <section className="section-padding">
@@ -9,8 +10,15 @@ const CTASection = () => (
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="bg-hero-gradient rounded-3xl p-12 md:p-16 text-center"
+        className="relative rounded-3xl p-12 md:p-16 text-center overflow-hidden"
       >
+        <img
+          src={ctaBg}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-hero-gradient opacity-80" />
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
           Embark on Your Tech Journey Today
         </h2>
