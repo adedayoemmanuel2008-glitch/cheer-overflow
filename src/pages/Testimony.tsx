@@ -11,13 +11,14 @@ import logo from "@/assets/enthusiasm-logo.png";
 
 const testimonySchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
-  email: z.string().trim().email("Invalid email").max(255).optional().or(z.literal("")),
-  course: z.string().trim().max(100).optional().or(z.literal("")),
+  email: z.string().trim().email("Invalid email address").max(255),
+  phone_number: z.string().trim().min(7, "Valid phone number is required").max(20),
+  course: z.string().trim().min(1, "Course/skill learned is required").max(100),
   message: z.string().trim().min(10, "Testimony must be at least 10 characters").max(1000),
 });
 
 const Testimony = () => {
-  const [form, setForm] = useState({ name: "", email: "", course: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone_number: "", course: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -39,8 +40,9 @@ const Testimony = () => {
     setLoading(true);
     const { error } = await supabase.from("testimonies").insert({
       name: result.data.name,
-      email: result.data.email || null,
-      course: result.data.course || null,
+      email: result.data.email,
+      phone_number: result.data.phone_number,
+      course: result.data.course,
       message: result.data.message,
     });
     setLoading(false);
@@ -60,7 +62,7 @@ const Testimony = () => {
           <CheckCircle className="mx-auto text-accent mb-6" size={64} />
           <h1 className="font-heading text-3xl font-bold text-foreground mb-4">Thank You!</h1>
           <p className="text-muted-foreground mb-8">
-            Your testimony has been submitted and will be reviewed by our team. We appreciate you sharing your experience!
+            Your testimony has been submitted and will be reviewed by our team. Once approved, it will appear on our website!
           </p>
           <Button variant="hero" asChild>
             <Link to="/">Back to Home</Link>
@@ -102,7 +104,7 @@ const Testimony = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Email (optional)</label>
+            <label className="block text-sm font-medium text-foreground mb-2">Email Address *</label>
             <Input
               type="email"
               placeholder="your@email.com"
@@ -114,12 +116,26 @@ const Testimony = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Course / Skill Learned (optional)</label>
+            <label className="block text-sm font-medium text-foreground mb-2">Phone Number *</label>
+            <Input
+              type="tel"
+              placeholder="e.g. 08101350792"
+              value={form.phone_number}
+              onChange={(e) => setForm({ ...form, phone_number: e.target.value })}
+              className={errors.phone_number ? "border-destructive" : ""}
+            />
+            {errors.phone_number && <p className="text-destructive text-sm mt-1">{errors.phone_number}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-2">Course / Skill Learned *</label>
             <Input
               placeholder="e.g. Web Development, Video Editing"
               value={form.course}
               onChange={(e) => setForm({ ...form, course: e.target.value })}
+              className={errors.course ? "border-destructive" : ""}
             />
+            {errors.course && <p className="text-destructive text-sm mt-1">{errors.course}</p>}
           </div>
 
           <div>

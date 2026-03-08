@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Mail, Phone } from "lucide-react";
 import logo from "@/assets/enthusiasm-logo.png";
 
 const Footer = () => {
@@ -37,11 +38,24 @@ const Footer = () => {
             </div>
           </div>
           <div>
-            <h4 className="font-heading font-bold mb-4">FOLLOW US</h4>
-            <div className="flex flex-col gap-2 text-sm text-primary-foreground/60">
-              <span>Twitter</span>
-              <span>LinkedIn</span>
-              <span>Instagram</span>
+            <h4 className="font-heading font-bold mb-4">CONTACT US</h4>
+            <div className="flex flex-col gap-3 text-sm">
+              <a
+                href="mailto:enthusiasm.connect@gmail.com"
+                className="flex items-center gap-2 text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+              >
+                <Mail size={16} />
+                enthusiasm.connect@gmail.com
+              </a>
+              <a
+                href="https://wa.me/2348101350792"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+              >
+                <Phone size={16} />
+                +234 810 135 0792
+              </a>
             </div>
           </div>
         </div>
