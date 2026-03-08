@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      testimonies: {
+        Row: {
+          approved: boolean
+          course: string | null
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+          name: string
+        }
+        Insert: {
+          approved?: boolean
+          course?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+          name: string
+        }
+        Update: {
+          approved?: boolean
+          course?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+          name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
