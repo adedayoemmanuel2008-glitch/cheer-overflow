@@ -1,0 +1,1 @@
+ALTER TABLE public.testimonies ADD COLUMN phone_number text NOT NULL DEFAULT '';

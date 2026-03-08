@@ -23,6 +23,7 @@ export type Database = {
           id: string
           message: string
           name: string
+          phone_number: string
         }
         Insert: {
           approved?: boolean
@@ -32,6 +33,7 @@ export type Database = {
           id?: string
           message: string
           name: string
+          phone_number?: string
         }
         Update: {
           approved?: boolean
@@ -41,6 +43,7 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          phone_number?: string
         }
         Relationships: []
       }
