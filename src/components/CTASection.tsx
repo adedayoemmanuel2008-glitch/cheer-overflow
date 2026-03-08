@@ -19,21 +19,23 @@ const CTASection = () => (
           loading="lazy"
         />
         <div className="absolute inset-0 bg-hero-gradient opacity-80" />
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-          Embark on Your Tech Journey Today
-        </h2>
-        <p className="text-primary-foreground/70 text-lg mb-8 max-w-lg mx-auto">
-          Join countless learners developing genuine digital skills.
-        </p>
-        <Button
-          size="lg"
-          variant="hero"
-          asChild
-        >
-          <a href="https://enthusiasm-1-0.onrender.com" target="_blank" rel="noopener noreferrer">
-            Begin Learning for Free <ArrowRight className="ml-1" />
-          </a>
-        </Button>
+        <div className="relative z-10">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+            Embark on Your Tech Journey Today
+          </h2>
+          <p className="text-primary-foreground/70 text-lg mb-8 max-w-lg mx-auto">
+            Join countless learners developing genuine digital skills.
+          </p>
+          <Button
+            size="lg"
+            variant="hero"
+            asChild
+          >
+            <a href="https://enthusiasm-1-0.onrender.com" target="_blank" rel="noopener noreferrer">
+              Begin Learning for Free <ArrowRight className="ml-1" />
+            </a>
+          </Button>
+        </div>
       </motion.div>
     </div>
   </section>
